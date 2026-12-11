@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>바이체크 · 옷끼리</title>
+  <link rel="icon" href="images/favicon.svg">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+  <!-- ===== 공통 헤더 ===== -->
+  <header class="site-header">
+    <nav class="nav">
+      <a href="index.html" class="logo">옷끼리<span>.</span></a>
+      <ul class="menu">
+        <li><a href="closet.html">내 옷장</a></li>
+        <li><a href="today.html">오늘의 코디</a></li>
+        <li><a href="buycheck.html" class="active">바이체크</a></li>
+      </ul>
+      <a href="closet.html" class="btn btn-dark btn-sm nav-cta">내 옷장 보기</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="page-head">
+      <div class="head-left">
+        <h1>사기 전에 <b>바이체크</b></h1>
+        <p>장바구니에 담아 둔 옷이 내 옷장과 잘 어울리는지 먼저 확인해 보세요.</p>
+      </div>
+      <div class="head-right">
+        <button type="button" class="btn btn-light btn-sm" onclick="fillDemo()">예시로 채워보기</button>
+      </div>
+      <div class="clear"></div>
+    </section>
+
+    <!-- ===== 왼쪽: 살 옷 입력 ===== -->
+    <aside class="side">
+      <div class="panel">
+        <h2>살까 말까 고민되는 옷</h2>
+        <p class="panel-sub">쇼핑몰에서 본 옷 정보를 그대로 옮겨 적어 보세요</p>
+
+        <form onsubmit="return runCheck()">
+          <div class="field">
+            <label class="label" for="itemName">옷 이름</label>
+            <input class="input" type="text" id="itemName" maxlength="20" placeholder="예) 베이지 트렌치 코트" required>
+          </div>
+
+          <div class="field">
+            <label class="label" for="price">가격</label>
+            <div class="price-box">
+              <b>₩</b>
+              <input class="input" type="number" id="price" min="0" step="1000" placeholder="89000" required>
+            </div>
+          </div>
+
+          <fieldset>
+            <legend>종류</legend>
+            <button type="button" class="chip" name="catChip" value="top" onclick="chooseCategory(this)">상의</button>
+            <button type="button" class="chip" name="catChip" value="bottom" onclick="chooseCategory(this)">하의</button>
+            <button type="button" class="chip" name="catChip" value="outer" onclick="chooseCategory(this)">아우터</button>
+            <button type="button" class="chip" name="catChip" value="shoes" onclick="chooseCategory(this)">신발</button>
+          </fieldset>
+
+          <fieldset>
+            <legend>모양</legend>
+            <div id="shapeBox"></div>
+          </fieldset>
+
+          <fieldset>
+            <legend>색 <span id="colorLabel">차콜</span></legend>
+            <div id="swatchBox"></div>
+            <label class="custom-color">
+              <input type="color" id="customColor" value="#7B5CFF" onchange="chooseCustomColor(this)">
+              원하는 색이 없으면 직접 고르기
+            </label>
+          </fieldset>
+
+          <div class="field">
+            <label class="label" for="warmth">두께 <span id="warmthLabel">3</span></label>
+            <input type="range" id="warmth" min="1" max="5" value="3" onchange="updateLabels()" onmousemove="updateLabels()">
+            <p class="range-labels">얇음<span>두꺼움</span></p>
+          </div>
+
+          <div class="field">
+            <label class="label" for="formality">격식 <span id="formalityLabel">3</span></label>
+            <input type="range" id="formality" min="1" max="5" value="3" onchange="updateLabels()" onmousemove="updateLabels()">
+            <p class="range-labels">편함<span>격식</span></p>
+          </div>
+
+          <div class="field">
+            <label class="label" for="season">주로 입을 날씨</label>
+            <select class="input" id="season">
+              <option value="27">한여름 (27°C)</option>
+              <option value="20">초여름 · 초가을 (20°C)</option>
+              <option value="14" selected>봄 · 가을 (14°C)</option>
+              <option value="3">겨울 (3°C)</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label class="label" for="tpo">주로 입을 일정</label>
+            <select class="input" id="tpo">
+              <option value="1">동네 산책</option>
+              <option value="2" selected>등교</option>
+              <option value="3">데이트</option>
+              <option value="4">발표</option>
+              <option value="5">면접</option>
+            </select>
+          </div>
+
+          <button type="submit" class="btn btn-coral btn-block"><i class="fa-solid fa-magnifying-glass"></i> 바이체크 검사하기</button>
+        </form>
+      </div>
+    </aside>
+
+    <!-- ===== 오른쪽: 구매 판단 리포트 ===== -->
+    <section class="main">
+      <div class="report-empty" id="reportEmpty">
+        <div class="big-q">?</div>
+        <b>살 옷을 입력하면 리포트가 나와요</b>
+        <p>매칭 점수 · 새로 생기는 코디 수 · 비슷한 옷 · 1회 착용 비용을<br>내 옷장 기준으로 계산해 드려요.</p>
+      </div>
+      <div id="report"></div>
+    </section>
+    <div class="clear"></div>
+  </main>
+
+  <!-- ===== 공통 푸터 ===== -->
+  <footer class="site-footer">
+    <div class="container">
+      <p class="footer-left"><b>옷끼리.</b> 새 옷보다, 새 조합</p>
+      <p class="footer-right">웹프로그래밍 기말 프로젝트 · 202678004 선유빈 · <a href="https://github.com/" target="_blank">GitHub</a></p>
+      <div class="clear"></div>
+    </div>
+  </footer>
+
+  <div id="toastBox"></div>
+
+  <script src="js/common.js"></script>
+  <script src="js/buycheck.js"></script>
+</body>
+</html>
