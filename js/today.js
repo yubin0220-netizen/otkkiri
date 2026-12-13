@@ -160,7 +160,6 @@ function renderResults() {
 
     html += "<article class=\"outfit" + (i == 0 ? " outfit-best" : "") + "\">" +
               "<span class=\"rank\">#" + (i + 1) + (i == 0 ? " BEST" : "") + "</span>" +
-              "<span class=\"score-badge\">" + r.score + "</span>" +
               "<div class=\"look\">" + look + "</div>" +
               "<ul class=\"outfit-names\">" + names + "</ul>" +
               "<div class=\"reasons\">" + tags + "</div>" +

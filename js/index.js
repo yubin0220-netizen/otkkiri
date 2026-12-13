@@ -40,7 +40,6 @@ window.onload = function () {
     let shoes = onlyCategory(closet, "shoes");
     if (shoes.length > 0) look += tileHTML(shoes[0], "bp bp-shoes");
     document.getElementById("boardLook").innerHTML = look;
-    document.getElementById("boardScore").textContent = best.score;
     document.getElementById("boardNames").textContent = best.top.name + " + " + best.bottom.name;
     document.getElementById("boardReason").textContent = best.reasons.slice(0, 2).join(" · ");
   }
